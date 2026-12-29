@@ -14,5 +14,5 @@ run_timed() {
 run_timed npm install --no-audit --no-fund
 run_timed npm run build
 run_timed mkdir -p /home/runner/work/_temp/omgithub-web
-run_timed node -e 'const fs=require("node:fs"); const path=require("node:path"); const project=process.cwd(); const directory=path.join(project,"dist"); fs.writeFileSync("/home/runner/work/_temp/omgithub-web/deployment-output.json", JSON.stringify({project,directory},null,2)+"\n")'
+run_timed node -e 'const fs=require("node:fs"); const project=process.argv[1]; const directory=process.argv[2]; fs.writeFileSync("/home/runner/work/_temp/omgithub-web/deployment-output.json", JSON.stringify({project,directory},null,2)+"\n")' "$PROJECT_DIR" "$PROJECT_DIR/dist"
 run_timed node server.js
