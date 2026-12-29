@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a20" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <title>Chute de Sonho — A jornada do Gabriel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="Jogo Chute de Sonho">
+    <canvas id="world" aria-label="Mundo aberto de Campinas"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⚽</span><div><b>CHUTE DE SONHO</b><small>UMA JORNADA EM CAMPINAS</small></div></div>
+      <div class="hud-pill"><span class="sun">☀</span><span id="clock">08:10</span><i></i><span>📍</span><span id="location">Vila do Sol</span></div>
+      <button id="phone-toggle" class="phone-button" aria-label="Abrir celular">▣ <span>CELULAR</span></button>
+    </header>
+    <section class="mission-card" id="mission-card"><div class="eyebrow"><span class="pulse"></span> MISSÃO ATUAL</div><h2 id="mission-title">Primeiro toque</h2><p id="mission-copy">Converse com a bola na calçada. Seu sonho começa aqui.</p><div class="mission-progress"><span id="mission-progress"></span></div></section>
+    <section class="wallet"><span class="coin">R$</span><div><small>CARTEIRA</small><b id="money">R$ 8</b></div></section>
+    <aside class="map-card"><div class="map-head"><span>▤  CAMPINAS, SP</span><span class="live-dot">● AO VIVO</span></div><div class="mini-map" id="mini-map"><div class="map-road"></div><span class="map-pin home-pin">⌂</span><span class="map-pin school-pin">▣</span><span class="map-pin field-pin">⚽</span><span class="map-player">●</span></div><div class="map-footer"><span>⌂ Vila do Sol</span><span id="map-destination">→ Explore a vizinhança</span></div></aside>
+    <div id="interaction" class="interaction hidden"><span class="keycap">E</span><span id="interaction-text">Interagir</span></div>
+    <div id="toast" class="toast hidden"></div>
+    <div id="phone" class="phone-panel hidden"><div class="phone-notch"></div><div class="phone-top"><span>08:10</span><span>◉ ◉ ▰</span></div><div class="phone-date">TERÇA-FEIRA · CAMPINAS</div><div class="phone-greeting">E aí, Gabriel! <span>👋</span></div><div class="phone-widget"><small>AGORA VOCÊ ESTÁ EM</small><b id="phone-location">Vila do Sol</b><span>Campinas, interior de São Paulo</span></div><div class="phone-widget schedule"><small>AGENDA DE HOJE</small><div>08:10 <span>Uma manhã de sonhos</span></div><div>10:00 <span>Escola Municipal</span></div><div>16:00 <span>Futebol na várzea</span></div></div><div class="phone-stats"><div>⭐<b id="phone-level">8 anos</b><small>IDADE</small></div><div>⚽<b id="phone-skills">0</b><small>HABILIDADE</small></div></div><button id="close-phone" class="close-phone">FECHAR CELULAR</button></div>
+    <div class="controls-hint"><span>WASD</span> mover <span>ESPAÇO</span> chutar <span>E</span> interagir</div>
+    <div class="touch-controls" aria-label="Controles de toque"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><div class="touch-actions"><button id="touch-kick">CHUTAR</button><button id="touch-use">INTERAGIR</button></div></div>
+    <div id="story-modal" class="modal-backdrop"><div class="story-card"><div class="story-art"><span class="story-sun">☀</span><span class="story-ball">⚽</span><span class="story-house">⌂</span><div class="story-label">CAMPINAS · SÃO PAULO</div></div><div class="story-content"><div class="eyebrow">MODO HISTÓRIA · CAPÍTULO 1</div><h1>Todo craque<br>começa <em>na rua.</em></h1><p>Gabriel tem 8 anos, um par de chinelos e um sonho gigante. Na Vila do Sol, em Campinas, começa a jornada de um menino corintiano que quer chegar ao futebol profissional.</p><div class="story-details"><span>🩴 Futebolzinho de chinelo</span><span>🚲 Explore Campinas de bicicleta</span><span>⭐ Missões, escola e futebol</span></div><button id="start-game" class="primary-button">COMEÇAR A JOGAR <span>→</span></button><small class="story-foot">UM MUNDO ABERTO. UM SONHO SEM LIMITES.</small></div></div></div>
+    <div id="club-modal" class="modal-backdrop hidden"><div class="club-card"><button class="modal-x" id="club-close">×</button><div class="eyebrow">CAPÍTULO 4 · A ESCOLHA É SUA</div><h2>Qual camisa vai<br>vestir seu sonho?</h2><p>Escolha sua primeira equipe de base. A torcida espera por você.</p><div class="club-options" id="club-options"></div><div class="club-note">Sua carreira profissional começa aqui. O mundo do futebol está aberto.</div></div></div>
+    <div id="pro-modal" class="modal-backdrop hidden"><div class="club-card pro-card"><div class="eyebrow">NOVO CAPÍTULO · PROFISSIONAL</div><h2>O mundo é<br>o seu <em>campo.</em></h2><p id="pro-copy">Sua jornada profissional está só começando.</p><div class="league-tabs"><button class="league-tab active" data-league="brasil">BRASIL</button><button class="league-tab" data-league="europa">EUROPA</button></div><div id="team-list" class="team-list"></div><button id="pro-close" class="primary-button">CONTINUAR JOGANDO <span>→</span></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
