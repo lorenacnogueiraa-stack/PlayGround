@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON RUSH — 3D</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="vignette"></div>
+  <header class="hud">
+    <div class="brand"><span class="mark"></span><div><b>NEON</b><strong>RUSH</strong></div></div>
+    <div class="stats">
+      <div><small>PONTUAÇÃO</small><b id="score">0000</b></div>
+      <div><small>ENERGIA</small><b id="speed">100</b><span>%</span></div>
+    </div>
+  </header>
+
+  <aside class="objective">
+    <small>MISSÃO ATIVA</small>
+    <strong>ALCANCE O PORTAL</strong>
+    <div class="bar"><i id="progress"></i></div>
+  </aside>
+
+  <div id="speedlines"></div>
+  <div id="center"><span>V</span></div>
+
+  <section id="start" class="panel">
+    <div class="eyebrow"><i></i> PROTOCOLO DE ENTRADA</div>
+    <h1>CORRA NO<br><em>HORIZONTE</em></h1>
+    <p>Passe pelos gates de energia. Não toque nas paredes.<br>Alcance o portal final.</p>
+    <button id="play">INICIAR CORRIDA <span>→</span></button>
+    <div class="controls"><b>WASD</b> MOVER <b>SHIFT</b> TURBO <b>R</b> REINICIAR</div>
+  </section>
+
+  <section id="finish" class="panel hidden">
+    <div class="eyebrow"><i></i> CORRIDA CONCLUÍDA</div>
+    <h1>VOCÊ<br><em>VENCEU</em></h1>
+    <p id="finalScore">PONTUAÇÃO 0000</p>
+    <button id="again">CORRER NOVAMENTE <span>↻</span></button>
+  </section>
+
+  <div id="toast">CHECKPOINT</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

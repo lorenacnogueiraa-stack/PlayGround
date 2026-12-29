@@ -1,3 +1,39 @@
-const http=require('http'),fs=require('fs'),path=require('path');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'};
-http.createServer((req,res)=>{let f='.'+(req.url==='/'?'/index.html':req.url.split('?')[0]);f=path.normalize(f);if(!f.startsWith(process.cwd())){res.writeHead(403);return res.end()}fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end('Not found')}res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});res.end(d)})}).listen(3000,'0.0.0.0',()=>console.log('http://localhost:3000'));
+const http = require('node:http')
+const fs = require('node:fs')
+const path = require('node:path')
+
+const root = path.resolve(__dirname, 'dist')
+const port = Number(process.env.PORT || 3000)
+const mime = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+}
+
+http.createServer((req, res) => {
+  let pathname
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+  } catch {
+    res.writeHead(400).end('Bad request')
+    return
+  }
+  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '')
+  const file = path.resolve(root, relative)
+  if (file !== root && !file.startsWith(`${root}${path.sep}`)) {
+    res.writeHead(403).end('Forbidden')
+    return
+  }
+  fs.readFile(file, (error, data) => {
+    if (error) {
+      res.writeHead(error.code === 'ENOENT' ? 404 : 500).end('Not found')
+      return
+    }
+    res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' })
+    res.end(data)
+  })
+}).listen(port, '0.0.0.0', () => console.log(`Serving ${root} on port ${port}`))
